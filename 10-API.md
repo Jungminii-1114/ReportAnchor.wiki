@@ -20,8 +20,18 @@
 | GET | `/api/documents/{document_id}/pages/{page}/region` | 쪽의 일부 영역 이미지 |
 | GET | `/api/documents/{document_id}/pages/{page}/text` | 쪽 텍스트 |
 | GET | `/api/documents/{document_id}/chunks/{chunk_id}` | 청크와 원문 위치 |
+| GET | `/api/documents/{document_id}/pages/{page}/text-layer` | 쪽의 글자 레이어 (원문에서 글자 선택·검색용) |
 | POST | `/api/queries` | 질문 (`202`, 작업 ID 반환) |
 | GET | `/api/jobs/{job_id}` | 질문·등록 작업의 진행 상태와 결과 |
+| GET | `/api/sessions` | 대화 세션 목록 |
+| POST | `/api/sessions` | 대화 세션 만들기 (`201`) |
+| GET | `/api/sessions/{session_id}` | 세션 내용 (`include_checkpoints`로 압축 기록 포함) |
+| GET | `/api/sessions/{session_id}/checkpoints` | 세션 압축 기록 |
+| PATCH | `/api/sessions/{session_id}` | 세션 정보 변경 |
+| DELETE | `/api/sessions/{session_id}` | 세션 삭제 |
+| POST | `/api/sessions/{session_id}/compact` | 긴 대화를 요약해 압축 |
+| GET | `/api/plugins/chunk-graph/status` | 청크 관계 지도 플러그인 상태 |
+| GET | `/api/plugins/chunk-graph` | 청크 관계 지도 데이터 (`doc_ids`, `session_id`) |
 
 ## 질문 보내기 (`POST /api/queries`)
 
@@ -33,6 +43,8 @@
 | `top_k` | 정수, 기본 5 | 검색 후보 수 |
 | `conversation_history` | 목록, 최대 50턴 | 앞 대화 (`question`, `answer`, `route`) |
 | `previous_job_id` | 32자리 16진수 | 앞 질문의 작업 ID |
+| `previous_turn_job_id` | 32자리 16진수 | 형식 변경·범위 정정·되묻기 수락 같은 후속 질문의 기준이 되는 바로 앞 턴 |
+| `session_id` | `s_` + 24자리 16진수 | 대화를 저장할 세션 |
 | `comparison_context` | 객체 | 화면이 보관한 정량 비교 이력 |
 
 ```bash
